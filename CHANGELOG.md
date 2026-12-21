@@ -4,6 +4,39 @@ Every release has one version number, shared by the mods, the LWJGL component, t
 (docs/release.md > Versions). Newest first. Entries say what a player or server owner notices; the commits have the
 rest.
 
+## 0.1.8 (2026-12-21)
+
+Released with Old Faithful 0.2.11, which carries it. Worth updating for: it fixes several ways a world could still lose
+land, or a player what they carried. We found them going over our own code, not from a world that was lost.
+
+- If another program (cloud sync, an antivirus, a backup) was holding one of a world's region files as the game opened
+  it, the land in it, 512 by 512 blocks, came up as new land, as in beta, and once the file was let go the new land
+  could be saved over yours. Now nothing is saved over it. The land still shows as new until the file can be opened,
+  and nothing you do there meanwhile is kept; the game says so in chat (a server, in its log). Leaving the world and
+  coming back once the file is free brings yours back; on a server, restart it.
+- Land that couldn't be saved, because the disk was full, is saved once there's room, as long as the game still has it
+  loaded: it tries again every 30 seconds and when you leave the world (or a server saves everything). Beta counted it
+  as saved, so what you'd built there while the disk was full was gone the next time you played, unless you changed
+  something there again. If the disk is still full when you leave, or on a server when everyone has moved away from that
+  land, what changed there is still lost.
+- Opening a world from before beta 1.3, which converts it to the newer save format, no longer deletes the old files if
+  some of the land couldn't be converted (a full disk, a damaged file). Beta deleted them all the same. Now they all
+  stay in the world's folder, and the game says so. It doesn't convert them again by itself, so keep a copy of that
+  folder before you play on.
+- When the file holding your inventory and place in the world (`level.dat`; on a server, each player's own) can't be
+  read, nor a copy of it kept, the game leaves it alone and doesn't save over it. But it went on not saving after the
+  file could be read again, until the game or server was restarted, so what you did in that time was lost. Now it saves
+  again once you've opened the world again, or on a server rejoined, and the file has read. (A server's own `level.dat`
+  still waits for its next start.)
+- If the game ran out of memory while making a save safe on the disk, it no longer stops doing that for the rest of the
+  session. Until now a power cut later on, or the game being killed, could have lost everything since the world was
+  last saved whole.
+- With another mod that reads the world from a thread of its own (some minimaps may), the game could go on using a
+  piece of land it had just put away, and what changed there wasn't saved. It no longer can.
+- **Updating**: import the new zip as a new instance, and before you first launch it copy these from the old one's
+  `.minecraft`: `saves`, `stats` (your statistics and achievements), `config` and `options.txt` (your controls and
+  options).
+
 ## 0.1.7 (2026-11-15)
 
 Released with Old Faithful 0.2.10, which carries it.

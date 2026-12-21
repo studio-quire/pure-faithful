@@ -2,8 +2,8 @@
 
 **beta 1.7.3 as it was, safe and fast**
 
-Minecraft beta 1.7.3 exactly as it was, made easy to play on today's computers: safe online, faster, and unable to
-lose your world. Beta's own bugs and quirks stay. Open source, from [Studio Quire](https://studioquire.org/).
+Minecraft beta 1.7.3 exactly as it was, made easy to play on today's computers: safe online, faster, with saves
+that survive a crash. Beta's own bugs and quirks stay. Open source, from [Studio Quire](https://studioquire.org/).
 
 Pure Faithful is mods, not a modified game: your launcher downloads Minecraft itself from Mojang, with your own
 account. Nothing of Mojang's is in this repository or in our downloads.
@@ -45,6 +45,10 @@ You need a Minecraft account that owns the game, and [Prism Launcher](https://pr
 1. Download **PureFaithful-&lt;version&gt;.zip** from [the latest release](https://github.com/studio-quire/pure-faithful/releases/latest).
 2. In Prism Launcher: **Add Instance > Import**, choose the zip (or paste the download link), **OK**.
 3. Launch it. Prism downloads beta 1.7.3 and its sounds from Mojang, and, if you let it, a Java 21 runtime.
+
+To update from an earlier version, import the new zip the same way, as a new instance, and before you first launch it
+copy these from the old one's `.minecraft`: `saves` (your worlds), `stats` (your statistics and achievements), `config`
+(the mods' settings) and `options.txt` (your controls and the game's own options).
 
 Everything else is inside the zip, and nothing comes from us. Besides Mojang (your login, skins and sounds) and the
 servers you join, the game reaches one other place: on its first start it fetches beta's own bow and door sounds
